@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ladbrokes.com — Complaint Intelligence Dashboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- HERO SECTION -->
+<div class="hero">
+    <div class="particles" id="particles"></div>
+    <h1 class="animate-in"><span>Ladbrokes</span>.com Complaint Intelligence</h1>
+    <p class="animate-in delay-1">Jan 1–15, 2026 | 82,808 Customer Tickets Analyzed</p>
+    <div class="hero-stats animate-in delay-2">
+        <div class="stat-pill"><span class="stat-num" data-target="82808">0</span><span class="stat-label">Total Tickets</span></div>
+        <div class="stat-pill red"><span class="stat-num" data-target="5521">0</span><span class="stat-label">Avg/Day</span></div>
+        <div class="stat-pill orange"><span class="stat-num" data-target="5">0</span><span class="stat-label">% Satisfaction</span></div>
+        <div class="stat-pill yellow"><span class="stat-num" data-target="18">0</span><span class="stat-label">% Abandoned</span></div>
+    </div>
+</div>
+
+<!-- WHERE WE'RE LACKING MOST -->
+<section class="section dark" id="key-issues">
+    <h2 class="section-title">🚨 Where We're Lacking the Most</h2>
+    <div class="alert-cards">
+        <div class="alert-card critical">
+            <div class="alert-icon">⚠️</div>
+            <h3>5% Customer Satisfaction</h3>
+            <p>Only 5% of customers pass the satisfaction threshold. Industry standard is 70%+. We are failing our users.</p>
+        </div>
+        <div class="alert-card high">
+            <div class="alert-icon">🔒</div>
+            <h3>Account Restrictions (#1 Issue)</h3>
+            <p>8,543 customers couldn't access their accounts. Vague "security review" messaging creates frustration and distrust.</p>
+        </div>
+        <div class="alert-card high">
+            <div class="alert-icon">📄</div>
+            <h3>Document Verification Loop</h3>
+            <p>2,174 tickets from customers stuck in submit → reject → resubmit cycles. Some go through 3+ rounds.</p>
+        </div>
+        <div class="alert-card medium">
+            <div class="alert-icon">🎁</div>
+            <h3>Missing Promotions</h3>
+            <p>5,768 tickets asking "where are my free spins/bets?" — the #1 customer intent by volume.</p>
+        </div>
+    </div>
+</section>
+
+<!-- MAIN CATEGORIES -->
+<section class="section" id="categories">
+    <h2 class="section-title">📊 Complaint Categories Breakdown</h2>
+    <div class="chart-container">
+        <canvas id="categoriesChart"></canvas>
+    </div>
+</section>
+
+<!-- CATEGORY DEEP DIVES -->
+<section class="section dark" id="deep-dive">
+    <h2 class="section-title">🔍 Category Deep Dives</h2>
+    <div class="tabs">
+        <button class="tab active" data-tab="risk">Risk (11,823)</button>
+        <button class="tab" data-tab="account">Account (9,858)</button>
+        <button class="tab" data-tab="rg">Responsible Gaming (9,659)</button>
+        <button class="tab" data-tab="promo">Casino Promos (8,274)</button>
+        <button class="tab" data-tab="sports">Sports (4,850)</button>
+        <button class="tab" data-tab="withdrawal">Withdrawal (4,622)</button>
+        <button class="tab" data-tab="deposit">Deposit (4,148)</button>
+    </div>
+    <div class="tab-content" id="tab-content"></div>
+</section>
+
+<!-- CUSTOMER INTENT -->
+<section class="section" id="intent">
+    <h2 class="section-title">💬 What Customers Actually Want (Top Intents)</h2>
+    <div class="intent-bars" id="intent-bars"></div>
+</section>
+
+<!-- CHANNEL BREAKDOWN -->
+<section class="section dark" id="channels">
+    <h2 class="section-title">📱 Channel Breakdown</h2>
+    <div class="chart-container small">
+        <canvas id="channelChart"></canvas>
+    </div>
+</section>
+
+<!-- DAILY TREND -->
+<section class="section" id="trend">
+    <h2 class="section-title">📈 Daily Ticket Volume Trend</h2>
+    <div class="chart-container">
+        <canvas id="trendChart"></canvas>
+    </div>
+</section>
+
+<!-- NEW CATEGORY: BLOCKED REVENUE -->
+<section class="section" id="blocked-revenue">
+    <h2 class="section-title">💰 New Insight: "Blocked Revenue" — The Hidden Category</h2>
+    <p class="section-subtitle">22.6% of all Ladbrokes tickets are customers who WANT to spend but are blocked by our own systems.</p>
+    <div class="blocked-hero-stats">
+        <div class="blocked-stat">
+            <span class="blocked-num" data-target="18714">0</span>
+            <span class="blocked-label">Tickets (15 days)</span>
+        </div>
+        <div class="blocked-stat red-glow">
+            <span class="blocked-num" data-target="1248">0</span>
+            <span class="blocked-label">Blocked/Day</span>
+        </div>
+        <div class="blocked-stat">
+            <span class="blocked-num-text">£26M–£67M</span>
+            <span class="blocked-label">Annual Revenue at Risk</span>
+        </div>
+    </div>
+
+    <div class="blocked-breakdown">
+        <h3>Where Blocked Revenue Comes From</h3>
+        <div class="blocked-sources">
+            <div class="blocked-source">
+                <div class="source-bar" style="--width: 100%"></div>
+                <div class="source-info">
+                    <span class="source-name">Account Restricted (no reason given)</span>
+                    <span class="source-count">3,288</span>
+                </div>
+            </div>
+            <div class="blocked-source">
+                <div class="source-bar" style="--width: 82%"></div>
+                <div class="source-info">
+                    <span class="source-name">Unable to Deposit (card declined)</span>
+                    <span class="source-count">2,289</span>
+                </div>
+            </div>
+            <div class="blocked-source">
+                <div class="source-bar" style="--width: 78%"></div>
+                <div class="source-info">
+                    <span class="source-name">Login Issues (can't access account)</span>
+                    <span class="source-count">2,261</span>
+                </div>
+            </div>
+            <div class="blocked-source">
+                <div class="source-bar" style="--width: 72%"></div>
+                <div class="source-info">
+                    <span class="source-name">Verification Docs Rejected (loop)</span>
+                    <span class="source-count">2,174</span>
+                </div>
+            </div>
+            <div class="blocked-source">
+                <div class="source-bar" style="--width: 60%"></div>
+                <div class="source-info">
+                    <span class="source-name">Reopening After Self-Exclusion</span>
+                    <span class="source-count">1,724</span>
+                </div>
+            </div>
+            <div class="blocked-source">
+                <div class="source-bar" style="--width: 57%"></div>
+                <div class="source-info">
+                    <span class="source-name">Under Investigation (no timeline)</span>
+                    <span class="source-count">1,712</span>
+                </div>
+            </div>
+            <div class="blocked-source">
+                <div class="source-bar" style="--width: 50%"></div>
+                <div class="source-info">
+                    <span class="source-name">Account Re-open Request</span>
+                    <span class="source-count">1,431</span>
+                </div>
+            </div>
+            <div class="blocked-source">
+                <div class="source-bar" style="--width: 46%"></div>
+                <div class="source-info">
+                    <span class="source-name">KYC Blocking New Customers</span>
+                    <span class="source-count">1,339</span>
+                </div>
+            </div>
+            <div class="blocked-source">
+                <div class="source-bar" style="--width: 44%"></div>
+                <div class="source-info">
+                    <span class="source-name">Withdrawal Not Processed (trust erosion)</span>
+                    <span class="source-count">1,329</span>
+                </div>
+            </div>
+            <div class="blocked-source">
+                <div class="source-bar" style="--width: 40%"></div>
+                <div class="source-info">
+                    <span class="source-name">Missing Deposit (paid, can't play)</span>
+                    <span class="source-count">1,167</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="opportunity-grid">
+        <h3>The Revenue Opportunity</h3>
+        <div class="opp-cards">
+            <div class="opp-card">
+                <div class="opp-icon">🚀</div>
+                <h4>Fast-Track "Ready to Spend"</h4>
+                <p>Priority unblock for customers attempting deposits. If already KYC-verified, auto-resolve restriction.</p>
+                <div class="opp-impact">~7,500 customers recovered/fortnight</div>
+            </div>
+            <div class="opp-card">
+                <div class="opp-icon">🚪</div>
+                <h4>Reduce New Customer Drop-Off</h4>
+                <p>3,513 new customers stuck at registration gate (KYC + verification). Pre-verify at signup, instant doc validation.</p>
+                <div class="opp-impact">30% of acquisition spend currently wasted</div>
+            </div>
+            <div class="opp-card">
+                <div class="opp-icon">💳</div>
+                <h4>Deposit Recovery Program</h4>
+                <p>Real-time alternative payment suggestions when cards decline. "Try Apple Pay" prompt instead of dead-end error.</p>
+                <div class="opp-impact">~460 deposits saved per fortnight</div>
+            </div>
+            <div class="opp-card">
+                <div class="opp-icon">⚡</div>
+                <h4>Speed Up Reactivation</h4>
+                <p>Returning customers (3,155 tickets) are already won back — don't lose them again with 36hr waits.</p>
+                <div class="opp-impact">Target: reactivation in &lt;2 hours vs 36hrs today</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="targets-table">
+        <h3>Proposed Targets</h3>
+        <table>
+            <thead><tr><th>Metric</th><th>Current</th><th>Target</th></tr></thead>
+            <tbody>
+                <tr><td>Blocked Revenue tickets/day</td><td class="bad">~1,248</td><td class="good">600 (-50%)</td></tr>
+                <tr><td>Time to unblock (avg)</td><td class="bad">24–36 hours</td><td class="good">&lt; 4 hours</td></tr>
+                <tr><td>New customer first-play rate</td><td class="bad">~70%</td><td class="good">95%</td></tr>
+                <tr><td>Deposit success rate improvement</td><td class="bad">Baseline unknown</td><td class="good">+20%</td></tr>
+                <tr><td>Returning customer reactivation</td><td class="bad">24–36 hours</td><td class="good">&lt; 2 hours</td></tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<!-- IMPACT SECTION -->
+<section class="section dark" id="impact">
+    <h2 class="section-title">💥 How This Affects Ladbrokes</h2>
+    <div class="impact-grid">
+        <div class="impact-card">
+            <div class="impact-number">£</div>
+            <h3>Revenue Loss</h3>
+            <p>4,622 withdrawal complaints + 4,148 deposit issues = customers can't spend money even when they want to.</p>
+        </div>
+        <div class="impact-card">
+            <div class="impact-number">👋</div>
+            <h3>Customer Churn</h3>
+            <p>15,206 customers abandoned chat (18%). Frustrated users don't come back.</p>
+        </div>
+        <div class="impact-card">
+            <div class="impact-number">⏱️</div>
+            <h3>Operational Cost</h3>
+            <p>82,808 tickets × 7.2 min avg = ~9,937 agent hours in 15 days. Massive cost.</p>
+        </div>
+        <div class="impact-card">
+            <div class="impact-number">⭐</div>
+            <h3>Brand Damage</h3>
+            <p>2,002 social media complaints. 5% satisfaction rate. Negative reviews compound.</p>
+        </div>
+    </div>
+</section>
+
+<!-- RESOLUTION -->
+<section class="section" id="resolution">
+    <h2 class="section-title">✅ Resolution Outcomes</h2>
+    <div class="chart-container small">
+        <canvas id="resolutionChart"></canvas>
+    </div>
+</section>
+
+<footer>
+    <p>Data: Ladbrokes.com Customer Service Tickets | Period: January 1-15, 2026 | Generated by Kiro AI</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
